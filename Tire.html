@@ -1,0 +1,687 @@
+# Tire
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الإطارات المتكامل - إدارة المبيعات والمخزون</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #9b59b6;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #7f8c8d;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: var(--light);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+        }
+        
+        .nav-tab:hover {
+            background: rgba(52, 152, 219, 0.7);
+        }
+        
+        /* Main Content Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Card Styles */
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            height: 100%;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.5);
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Records Section */
+        .records-container {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .record-card {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(41, 128, 185, 0.2));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .record-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .record-type {
+            background: var(--primary);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .record-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .record-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: var(--light);
+        }
+        
+        .stat-title {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--secondary);
+            transition: .4s;
+            border-radius: 30px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        
+        /* Utilities */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .currency-badge {
+            background: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        
+        .syp-badge {
+            background: var(--primary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .record-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .record-actions {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>نظام الإطارات المتكامل</h1>
+            <p class="subtitle">إدارة المبيعات، المشتريات، المخزون والعملاء في مكان واحد</p>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab active">لوحة التحكم</div>
+                <div class="nav-tab">المبيعات</div>
+                <div class="nav-tab">المشتريات</div>
+                <div class="nav-tab">المخزون</div>
+                <div class="nav-tab">العملاء</div>
+                <div class="nav-tab">التقارير</div>
+            </div>
+        </header>
+        
+        <div class="dashboard">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">إضافة معاملة جديدة</h2>
+                    <div class="badge">اليوم: <span id="current-date">10/05/2023</span></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transaction-type">نوع المعاملة</label>
+                    <select id="transaction-type">
+                        <option value="بيع-دين">بيع دين</option>
+                        <option value="بيع-كاش">بيع كاش</option>
+                        <option value="شراء-دين">شراء دين</option>
+                        <option value="شراء-كاش">شراء كاش</option>
+                        <option value="دين-مالي">دين مالي</option>
+                        <option value="استعارة">استعارة</option>
+                        <option value="ملاحظة">ملاحظة عامة</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product">اسم المنتج / الخدمة</label>
+                    <input type="text" id="product" placeholder="اسم الإطار أو المنتج">
+                </div>
+                
+                <div class="form-group">
+                    <label for="size">قياس الإطار (إن وجد)</label>
+                    <input type="text" id="size" placeholder="مثال: 185/65 R15">
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-group">
+                        <label for="price">السعر (للوحدة)</label>
+                        <input type="number" id="price" placeholder="السعر">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">الكمية</label>
+                        <input type="number" id="quantity" value="1">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer">اسم العميل / المورد</label>
+                    <input type="text" id="customer" placeholder="اسم العميل أو المورد">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="text" id="phone" placeholder="رقم الهاتف">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية</label>
+                    <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية تريد تسجيلها"></textarea>
+                </div>
+                
+                <button class="btn btn-primary" id="add-transaction">
+                    <i class="fas fa-plus-circle"></i> إضافة المعاملة
+                </button>
+            </div>
+            
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">السجل اليومي</h2>
+                    <div class="actions">
+                        <button class="btn btn-warning">
+                            <i class="fas fa-clock"></i> تمديد الكل
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="records-container">
+                    <div class="record-card">
+                        <div class="record-header">
+                            <div class="record-type">بيع كاش <span class="currency-badge syp-badge">SYP</span></div>
+                            <div class="record-date">10/05/2023 - 02:30 م</div>
+                        </div>
+                        
+                        <div class="record-details">
+                            <div><strong>المنتج:</strong> إطار نيكسن</div>
+                            <div><strong>العميل:</strong> أحمد محمد</div>
+                            <div><strong>القياس:</strong> 185/65 R15</div>
+                            <div><strong>الهاتف:</strong> 0956789123</div>
+                            <div><strong>السعر:</strong> 65,000 ل.س</div>
+                            <div><strong>الكمية:</strong> 2</div>
+                            <div><strong>المجموع:</strong> 130,000 ل.س</div>
+                        </div>
+                        
+                        <div><strong>ملاحظات:</strong> الدفع كاش عند الاستلام</div>
+                        
+                        <div class="record-actions mt-20">
+                            <button class="btn btn-warning">
+                                <i class="fas fa-clock"></i> تمديد
+                            </button>
+                            <button class="btn btn-danger">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="record-card">
+                        <div class="record-header">
+                            <div class="record-type">شراء دين <span class="currency-badge">USD</span></div>
+                            <div class="record-date">10/05/2023 - 11:15 ص</div>
+                        </div>
+                        
+                        <div class="record-details">
+                            <div><strong>المنتج:</strong> إطار بريدجستون</div>
+                            <div><strong>المورد:</strong> شركة الإطارات المتحدة</div>
+                            <div><strong>القياس:</strong> 195/55 R16</div>
+                            <div><strong>الهاتف:</strong> 0112345678</div>
+                            <div><strong>السعر:</strong> 45 $</div>
+                            <div><strong>الكمية:</strong> 4</div>
+                            <div><strong>المجموع:</strong> 180 $</div>
+                        </div>
+                        
+                        <div><strong>ملاحظات:</strong> الدفع بعد أسبوعين</div>
+                        
+                        <div class="record-actions mt-20">
+                            <button class="btn btn-warning">
+                                <i class="fas fa-clock"></i> تمديد
+                            </button>
+                            <button class="btn btn-danger">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="stat-value">875,000 ل.س</div>
+                <div class="stat-title">إجمالي المبيعات اليوم</div>
+            </div>
+            
+            <div class="stat-card fade-in">
+                <div class="stat-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="stat-value">420 $</div>
+                <div class="stat-title">إجمالي المشتريات اليوم</div>
+            </div>
+            
+            <div class="stat-card fade-in">
+                <div class="stat-icon">
+                    <i class="fas fa-cash-register"></i>
+                </div>
+                <div class="stat-value">525,000 ل.س</div>
+                <div class="stat-title">المبيعات الكاش اليوم</div>
+            </div>
+            
+            <div class="stat-card fade-in">
+                <div class="stat-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="stat-value">350,000 ل.س</div>
+                <div class="stat-title">المبيعات الآجلة اليوم</div>
+            </div>
+        </div>
+        
+        <div class="card mt-20">
+            <div class="card-header">
+                <h2 class="card-title">إعدادات النظام</h2>
+            </div>
+            
+            <div class="form-group">
+                <label>المؤقت التلقائي (الحذف عند صلاة الفجر)</label>
+                <div class="toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span>مفعل</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>وقت الحذف التالي:</label>
+                <div class="timer">11:45:32 حتى صلاة الفجر</div>
+            </div>
+            
+            <div class="actions">
+                <button class="btn btn-primary">
+                    <i class="fas fa-save"></i> حفظ الإعدادات
+                </button>
+                <button class="btn btn-danger">
+                    <i class="fas fa-trash"></i> مسح السجل الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث التاريخ الحالي
+            const now = new Date();
+            const options = { day: 'numeric', month: 'numeric', year: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('ar-SY', options);
+            
+            // تأثيرات الواجهة
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // إضافة معاملة جديدة
+            const addTransactionBtn = document.getElementById('add-transaction');
+            addTransactionBtn.addEventListener('click', function() {
+                const transactionType = document.getElementById('transaction-type').value;
+                const product = document.getElementById('product').value;
+                const size = document.getElementById('size').value;
+                const price = document.getElementById('price').value;
+                const quantity = document.getElementById('quantity').value;
+                const customer = document.getElementById('customer').value;
+                const phone = document.getElementById('phone').value;
+                const notes = document.getElementById('notes').value;
+                
+                if (!product || !customer) {
+                    alert('يرجى ملء الحقول المطلوبة');
+                    return;
+                }
+                
+                // هنا سيتم إضافة المعاملة إلى السجل
+                alert('تمت إضافة المعاملة بنجاح!');
+                
+                // مسح الحقول
+                document.getElementById('product').value = '';
+                document.getElementById('size').value = '';
+                document.getElementById('price').value = '';
+                document.getElementById('quantity').value = '1';
+                document.getElementById('customer').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('notes').value = '';
+            });
+            
+            // تأثيرات عند التمرير
+            const statCards = document.querySelectorAll('.stat-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            statCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+              </html>
